@@ -1,0 +1,202 @@
+{% extends "base.html" %}
+{% block title %}TruthLens - Fake News Detection{% endblock %}
+{% block content %}
+
+<header class="hero">
+  <div class="lens-rings" aria-hidden="true">
+    <span></span><span></span><span></span>
+    <div class="lens-scan"></div>
+  </div>
+
+  <div class="hero-content">
+    <span class="hero-eyebrow"><span class="dot" aria-hidden="true"></span> Live ML + real-time news verification</span>
+    <h1>AI-Powered <span class="grad">Fake News</span> Detection</h1>
+    <p class="lede">Analyze news articles and headlines using machine learning and natural language processing — then cross-check the result against live coverage from real news sources.</p>
+    <div class="hero-ctas">
+      <button class="btn-primary" id="startDetectionBtn" type="button">Start Detection</button>
+      <a class="btn-secondary" href="/tips">Learn to spot fake news</a>
+    </div>
+  </div>
+
+  <div class="hero-scroll" aria-hidden="true">
+    Scroll
+    <span class="hero-scroll-line"></span>
+  </div>
+</header>
+
+<main>
+
+  <!-- ===================== FEATURES ===================== -->
+  <section class="features-grid" id="features">
+    <div class="feature-card reveal">
+      <span class="feature-icon">ML</span>
+      <h3>ML Detection</h3>
+      <p>A TF-IDF + Logistic Regression model trained on labeled real and fake articles scores the text you paste in.</p>
+    </div>
+    <div class="feature-card reveal">
+      <span class="feature-icon">FAST</span>
+      <h3>Fast Analysis</h3>
+      <p>Predictions return in a couple of seconds, with a confidence score and flagged red-flag phrases when relevant.</p>
+    </div>
+    <div class="feature-card reveal">
+      <span class="feature-icon">LIVE</span>
+      <h3>Evidence Check</h3>
+      <p>Every check is cross-referenced against live, relevant news sources — shown separately from the ML result — so you can see what's actually being reported right now.</p>
+    </div>
+    <div class="feature-card reveal">
+      <span class="feature-icon">LOG</span>
+      <h3>History Tracking</h3>
+      <p>Every check is saved so you can search, sort, and revisit your past results whenever you need to.</p>
+    </div>
+    <div class="feature-card reveal">
+      <span class="feature-icon">DB</span>
+      <h3>Secure Database</h3>
+      <p>Results are stored locally in SQLite — nothing you check is shared beyond the live news lookup itself.</p>
+    </div>
+    <div class="feature-card reveal">
+      <span class="feature-icon">RANK</span>
+      <h3>Relevance Ranking</h3>
+      <p>Related coverage is filtered and ranked for relevance — unrelated results are never shown just to fill space.</p>
+    </div>
+  </section>
+
+  <!-- ===================== DETECTION ===================== -->
+  <section class="detect-section" id="detectSection">
+    <div class="detect-card" id="detectCard">
+      <div class="detect-card-head">
+        <h2>Check a headline or article</h2>
+      </div>
+
+      <div class="textarea-wrap">
+        <textarea id="newsInput" rows="6" placeholder="Paste the news article, headline, or social media post here…" aria-label="News text to check"></textarea>
+        <div class="textarea-meta">
+          <span id="wordCount">0 words</span>
+          <span id="charCount">0 chars</span>
+        </div>
+      </div>
+
+      <div class="detect-actions">
+        <div class="detect-actions-left">
+          <button class="btn-ghost" id="pasteBtn" type="button">Paste</button>
+          <button class="btn-ghost" id="clearBtn" type="button">Clear</button>
+        </div>
+        <button id="checkBtn" class="btn-primary" type="button">Check News</button>
+        <p id="errorMsg" class="error-msg"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== RESULT ===================== -->
+  <section id="resultSection" class="result-section hidden">
+
+    <!-- ML classification: language-pattern classifier only, never a fact verdict -->
+    <div class="result-panel">
+      <p class="result-panel-title">AI Classification</p>
+      <div id="resultBox" class="result-box">
+        <span id="resultLabel"></span>
+        <span id="resultConfidence"></span>
+      </div>
+      <div class="confidence-bar-track">
+        <div class="confidence-bar-fill" id="confidenceBarFill"></div>
+      </div>
+      <p class="result-panel-note">Based on writing patterns learned from training data — not a fact-check.</p>
+
+      <div id="resultMetaRow" class="result-meta-row hidden"></div>
+      <p id="resultAction" style="margin-top:10px; font-size:0.88rem; color:var(--text-dim);"></p>
+
+      <!-- shows up only for Fake/Uncertain results, lists which red-flag phrases matched -->
+      <div id="whyFlagged" class="why-flagged hidden">
+        <p class="why-flagged-title">Why we flagged this:</p>
+        <div id="matchedKeywords" class="keyword-tags"></div>
+      </div>
+    </div>
+
+    <!-- Independent evidence-based verification -->
+    <div class="result-panel">
+      <p class="result-panel-title">Live Source Verification</p>
+      <div id="verificationBox" class="result-box">
+        <span id="verificationLabel"></span>
+      </div>
+      <p id="verificationNote" class="result-panel-note"></p>
+
+      <div id="verificationSources" class="news-grid hidden"></div>
+    </div>
+
+    <!-- button to see more related headlines on a dedicated page -->
+    <button id="findRealNewsBtn" class="btn-secondary hidden">Find more related news</button>
+  </section>
+
+  <!-- ===================== DASHBOARD ===================== -->
+  <section class="reveal" id="dashboard" style="width:100%; display:flex; flex-direction:column; gap:24px; align-items:center;">
+    <div class="section-head">
+      <span class="section-eyebrow">Dashboard</span>
+      <h2>Your detection stats</h2>
+      <p>A live snapshot of everything checked on this device so far.</p>
+    </div>
+
+    <div class="stats-bar" id="statsBar" style="max-width:820px;">
+      <div class="stat-card" data-tone="total">
+        <span class="stat-card-icon">ALL</span>
+        <span class="stat-value" id="statTotal" data-value="0">0</span>
+        <span class="stat-label">Total Predictions</span>
+      </div>
+      <div class="stat-card" data-tone="real">
+        <span class="stat-card-icon">OK</span>
+        <span class="stat-value stat-real" id="statReal" data-value="0">0</span>
+        <span class="stat-label">Real News</span>
+      </div>
+      <div class="stat-card" data-tone="fake">
+        <span class="stat-card-icon">BAD</span>
+        <span class="stat-value stat-fake" id="statFake" data-value="0">0</span>
+        <span class="stat-label">Fake News</span>
+      </div>
+      <div class="stat-card" data-tone="unverified">
+        <span class="stat-card-icon">?</span>
+        <span class="stat-value stat-unverified" id="statUnverified" data-value="0">0</span>
+        <span class="stat-label">Unverified</span>
+      </div>
+    </div>
+
+    <div class="dashboard-chart-wrap" style="max-width:820px;">
+      <div class="dashboard-chart-canvas">
+        <canvas id="statsChart" width="190" height="190"></canvas>
+      </div>
+      <div class="dashboard-chart-legend" id="statsChartLegend"></div>
+      <p class="dashboard-empty hidden" id="statsChartEmpty">Check a few articles to see your breakdown here.</p>
+    </div>
+  </section>
+
+  <!-- ===================== HISTORY ===================== -->
+  <section class="history-section reveal" id="historySection">
+    <div class="history-header">
+      <h2>Your Recent Checks</h2>
+      <div class="history-toolbar">
+        <div class="history-search">
+          <input type="text" id="historySearch" placeholder="Search history…" aria-label="Search history">
+        </div>
+        <div class="history-actions">
+          <button class="btn-ghost btn-small" id="exportCsvBtn" type="button">Export CSV</button>
+          <button class="btn-danger btn-small" id="clearHistoryBtn" type="button">Clear all</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table id="historyTable">
+        <thead>
+          <tr>
+            <th data-sort="news_text">News Text <span class="sort-arrow"></span></th>
+            <th data-sort="result">Result <span class="sort-arrow"></span></th>
+            <th data-sort="confidence">Confidence <span class="sort-arrow"></span></th>
+            <th data-sort="checked_on">Date <span class="sort-arrow"></span></th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="historyBody"></tbody>
+      </table>
+    </div>
+    <p id="historyEmpty" class="history-empty hidden">Nothing checked yet — paste something above to get started.</p>
+  </section>
+</main>
+
+{% endblock %}

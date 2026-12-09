@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}TruthLens - Fake News Detection{% endblock %}</title>
+  <meta name="description"
+    content="TruthLens analyzes news articles and headlines with machine learning and live coverage to help you tell real from fake.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  {% block head %}{% endblock %}
+</head>
+
+<body>
+
+  <!-- Splash screen: shown briefly on first load, then fades out -->
+  <div id="splashScreen" class="splash-screen">
+    <div class="splash-inner">
+      <span class="splash-title">TruthLens</span>
+      <span class="splash-tag">Detecting fake news, one headline at a time</span>
+    </div>
+  </div>
+
+  <nav class="navbar">
+    <a href="/" class="nav-brand">
+      <span class="nav-brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+          stroke-linejoin="round">
+          <circle cx="10.5" cy="10.5" r="6.5"></circle>
+          <line x1="20" y1="20" x2="15.3" y2="15.3"></line>
+        </svg>
+      </span>
+      TruthLens
+    </a>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/">Home</a></li>
+      <li><a href="/#features">Features</a></li>
+      <li><a href="/#dashboard">Dashboard</a></li>
+      <li><a href="/#historySection">History</a></li>
+      <li><a href="/about">About</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <a class="gh-btn" href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="View on GitHub">
+        <span aria-hidden="true">⌥</span> GitHub
+      </a>
+      <button class="icon-btn theme-toggle-btn" id="themeToggle" type="button" aria-label="Toggle theme">Dark</button>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="page-content">
+    {% block content %}{% endblock %}
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-brand-name"><span class="nav-brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <circle cx="10.5" cy="10.5" r="6.5"></circle>
+              <line x1="20" y1="20" x2="15.3" y2="15.3"></line>
+            </svg>
+          </span> TruthLens</div>
+        <p>Fake news detection for online social media, built with Python, SQL and machine learning — checked against
+          live coverage, not just a model's guess.</p>
+      </div>
+
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4>Product</h4>
+          <a href="/">Home</a>
+          <a href="/#features">Features</a>
+          <a href="/#dashboard">Dashboard</a>
+          <a href="/#historySection">History</a>
+        </div>
+        <div class="footer-col">
+          <h4>Learn</h4>
+          <a href="/about">About</a>
+          <a href="/tips">Tips</a>
+          <a href="/latest-news">Latest News</a>
+        </div>
+        <div class="footer-col">
+          <h4>More</h4>
+          <a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="/about">Contact</a>
+          <a href="/about">Privacy Policy</a>
+          <a href="/about">Terms</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 TruthLens. Built as a Python + SQL + Machine Learning project.</span>
+      <div class="footer-social">
+        <a class="icon-btn" href="https://github.com" target="_blank" rel="noopener noreferrer"
+          aria-label="GitHub">⌥</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Splash screen: keep it up for a moment, then fade out and remove
+    window.addEventListener("load", function () {
+      var splash = document.getElementById("splashScreen");
+      if (!splash) return;
+      setTimeout(function () {
+        splash.classList.add("splash-hide");
+        setTimeout(function () { splash.remove(); }, 500);
+      }, 1000);
+    });
+  </script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+  {% block scripts %}{% endblock %}
+
+</body>
+
+</html>

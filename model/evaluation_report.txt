@@ -1,0 +1,32 @@
+TrustLens model evaluation report
+============================================================
+
+Clean, deduplicated dataset articles: 6306
+Train articles: 5044 | Test articles (held out): 1262
+Final training examples (incl. augmentation): 55581
+
+--- Full-length held-out test articles ---
+Accuracy: 91.36%
+              precision    recall  f1-score   support
+
+        Real       0.91      0.92      0.91       631
+        Fake       0.92      0.90      0.91       631
+
+    accuracy                           0.91      1262
+   macro avg       0.91      0.91      0.91      1262
+weighted avg       0.91      0.91      0.91      1262
+
+Confusion matrix [Real, Fake]: [[582, 49], [60, 571]]
+
+--- Short snippets from held-out test articles (never trained on) ---
+Accuracy: 76.66%
+              precision    recall  f1-score   support
+
+        Real       0.78      0.75      0.76      2999
+        Fake       0.76      0.78      0.77      2962
+
+    accuracy                           0.77      5961
+   macro avg       0.77      0.77      0.77      5961
+weighted avg       0.77      0.77      0.77      5961
+
+Confusion matrix [Real, Fake]: [[2264, 735], [656, 2306]]

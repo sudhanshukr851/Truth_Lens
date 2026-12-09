@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Related News - TruthLens{% endblock %}
+{% block content %}
+
+<header class="page-hero">
+  <h1>What's the real story?</h1>
+  <p>Live headlines pulled from real news sources for what you pasted</p>
+</header>
+
+<main class="related-news-page">
+
+  <div class="query-pill">
+    Searched for: <strong>"{{ query }}"</strong>
+  </div>
+
+  {% if error %}
+    <div class="empty-state">
+      <p>{{ error }}</p>
+      <p class="empty-sub">This just means our search didn't find a clean match — it doesn't confirm the news either way. Try searching the key names or events directly on a trusted news site.</p>
+    </div>
+  {% endif %}
+
+  {% if articles %}
+    <div class="news-grid">
+      {% for a in articles %}
+        <a class="news-card reveal" href="{{ a.link }}" target="_blank" rel="noopener noreferrer">
+          {% if a.image %}
+            <img class="news-card-image" src="{{ a.image }}" alt="{{ a.title }}" onerror="this.style.display='none'" />
+          {% endif %}
+          <div class="news-card-body">
+            <div class="news-card-title">{{ a.title }}</div>
+            {% if a.description %}<div class="news-card-desc">{{ a.description }}</div>{% endif %}
+            <div class="news-card-meta">
+              <span class="news-card-source">{{ a.source }}</span>
+              {% if a.pub_date %}<span class="article-dot">•</span><span class="news-card-date">{{ a.pub_date }}</span>{% endif %}
+            </div>
+            <span class="news-card-readmore">Read More →</span>
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <a href="{{ url_for('home') }}" class="back-link">← Back to checker</a>
+</main>
+
+{% endblock %}

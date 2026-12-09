@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Latest News - TruthLens{% endblock %}
+{% block content %}
+
+<header class="page-hero">
+  <h1>Latest News</h1>
+  <p>Top headlines, pulled live so you always have a real baseline to compare against</p>
+</header>
+
+<main class="related-news-page">
+
+  {% if error %}
+    <div class="empty-state">
+      <p>{{ error }}</p>
+      <p class="empty-sub">
+        Live headlines are fetched fresh on every visit — this usually means
+        a temporary network hiccup. Try refreshing the page.
+      </p>
+    </div>
+  {% endif %}
+
+  {% if articles %}
+    <div class="news-grid">
+      {% for a in articles %}
+        <a class="news-card reveal" href="{{ a.link }}" target="_blank" rel="noopener noreferrer">
+          {% if a.image %}
+            <img class="news-card-image" src="{{ a.image }}" alt="{{ a.title }}" onerror="this.style.display='none'" />
+          {% endif %}
+          <div class="news-card-body">
+            <div class="news-card-title">{{ a.title }}</div>
+            {% if a.description %}<div class="news-card-desc">{{ a.description }}</div>{% endif %}
+            <div class="news-card-meta">
+              <span class="news-card-source">{{ a.source }}</span>
+              {% if a.pub_date %}<span class="article-dot">•</span><span class="news-card-date">{{ a.pub_date }}</span>{% endif %}
+            </div>
+            <span class="news-card-readmore">Read More →</span>
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+</main>
+
+{% endblock %}

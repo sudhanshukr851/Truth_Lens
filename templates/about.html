@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}About - TruthLens{% endblock %}
+{% block content %}
+
+<header class="page-hero">
+  <h1>About TruthLens</h1>
+  <p>What this project is, and how it decides Real vs Fake</p>
+</header>
+
+<main class="info-page">
+
+  <section class="info-card reveal">
+    <h2>What TruthLens does</h2>
+    <p>
+      TruthLens is a fake news detection system. Paste in any news article
+      or social media post, and it predicts whether the text looks
+      <strong>Real</strong> or <strong>Fake</strong>, along with a confidence
+      score — then helps you cross-check by pulling in live related coverage
+      from real news sources.
+    </p>
+  </section>
+
+  <section class="info-card reveal">
+    <h2>How it works</h2>
+    <ul class="info-list">
+      <li><strong>Machine Learning classification:</strong> a TF-IDF + Logistic Regression classifier trained on a labeled dataset of real and fake news articles scores the writing patterns in the text you paste in. This is a language-pattern classifier, not a fact-checker — it never claims to have verified whether a claim is factually true, only how similar its style/content is to labeled training data. When the model isn't confident, it says <strong>Uncertain</strong> instead of forcing a guess.</li>
+      <li><strong>Confidence score:</strong> the model's own predicted probability for the class it picked, shown as a percentage — never an inflated or hard-coded number.</li>
+      <li><strong>Keyword flags:</strong> common sensational phrases (like "shocking", "forward this message") are highlighted for context — they never influence the classification itself.</li>
+      <li><strong>Live source verification:</strong> a separate, independent pipeline extracts the key terms/entities from your claim, searches live news sources, scores each result for relevance, and reports one of <strong>Verified / Supported</strong>, <strong>Contradicted</strong>, or <strong>Insufficient Evidence</strong> — a search result existing is never treated as proof the claim is true.</li>
+      <li><strong>History &amp; stats:</strong> every check is saved locally so you can review or clear your past checks anytime.</li>
+    </ul>
+  </section>
+
+  <section class="info-card reveal">
+    <h2>Tech stack</h2>
+    <p>Python (Flask) backend, SQLite database, scikit-learn for the ML model, and a vanilla HTML/CSS/JS frontend. Live news data comes from Google News RSS (and NewsAPI.org / Google Custom Search when a key is configured).</p>
+  </section>
+
+  <section class="info-card reveal">
+    <h2>A note on accuracy</h2>
+    <p>
+      This is a real, working ML model — not a toy demo — evaluated on data
+      it never saw during training, with no data leakage between the
+      training and test sets. No model is perfect, and it can occasionally
+      misjudge short, unusual, or satirical text; short one-liners are
+      inherently harder to classify than full articles, which is exactly
+      why classification confidence and live source verification are shown
+      as two separate signals rather than one merged verdict. Treat both as
+      a strong signal to investigate further, not a final verdict.
+    </p>
+  </section>
+
+</main>
+
+{% endblock %}
