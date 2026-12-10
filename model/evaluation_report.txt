@@ -1,12 +1,12 @@
 Model: Soft-Voting Ensemble (LR + Calibrated LinearSVC + ComplementNB)
-Unique Samples: 6305
-Test Accuracy: 92.94%
+Unique Samples: 12713
+Test Accuracy: 90.48%
 
               precision    recall  f1-score   support
 
-           0       0.92      0.94      0.93       630
-           1       0.94      0.92      0.93       631
+           0       0.91      0.90      0.90      1262
+           1       0.90      0.91      0.91      1281
 
-    accuracy                           0.93      1261
-   macro avg       0.93      0.93      0.93      1261
-weighted avg       0.93      0.93      0.93      1261
+    accuracy                           0.90      2543
+   macro avg       0.90      0.90      0.90      2543
+weighted avg       0.90      0.90      0.90      2543
