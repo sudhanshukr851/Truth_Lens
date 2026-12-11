@@ -664,7 +664,7 @@ def classify_text(text):
     pred = int(model.predict(vector)[0])
 
     confidence = float(max(proba))
-    raw_label = "Fake" if pred == 1 else "Real"
+    raw_label = "Real" if pred == 1 else "Fake"
 
     if confidence < ML_CONFIDENCE_THRESHOLD:
         label = "Uncertain"
